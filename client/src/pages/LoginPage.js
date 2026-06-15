@@ -1,0 +1,48 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
+function LoginPage({ onLogin }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+
+    const response = await fetch('http://localhost:4000/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      setError(data.error || 'Login failed');
+      return;
+    }
+
+    onLogin(data.user, data.token);
+    navigate('/coach');
+  };
+
+  return (
+    <div className="auth-card">
+      <h1>Login</h1>
+      <form onSubmit={handleSubmit}>
+        <label>Email</label>
+        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
+        <label>Password</label>
+        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
+        <button type="submit">Login</button>
+        {error && <p className="error">{error}</p>}
+      </form>
+      <p>
+        New here? <Link to="/register">Register</Link>
+      </p>
+    </div>
+  );
+}
+
+export default LoginPage;

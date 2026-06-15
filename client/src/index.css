@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.auth-card,
+.coach-shell {
+  max-width: 800px;
+  margin: 48px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.auth-card h1,
+.coach-shell h1,
+.coach-shell h2 {
+  margin-top: 0;
+}
+
+.auth-card form,
+.question-form form {
+  display: grid;
+  gap: 14px;
+}
+
+.auth-card input,
+.question-form textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #2563eb;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.answer-card pre {
+  white-space: pre-wrap;
+  background: #f9fafb;
+  padding: 18px;
+  border-radius: 14px;
+}
